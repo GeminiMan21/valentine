@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lavanya ❤️</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff6a88,#ff99ac);
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+  color:white;
+}
+.card{
+  background:rgba(255,255,255,0.18);
+  padding:30px;
+  border-radius:22px;
+  width:90%;
+  max-width:480px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+}
+button{
+  padding:10px 22px;
+  border:none;
+  border-radius:30px;
+  font-size:15px;
+  margin:6px;
+  cursor:pointer;
+}
+.yes{background:white;color:#ff4d6d;}
+.no{
+  background:transparent;
+  border:2px solid white;
+  color:white;
+  position:relative;
+}
+.day{background:white;color:#ff4d6d;width:170px;}
+.back{
+  background:transparent;
+  border:1px solid white;
+  color:white;
+  margin-top:12px;
+}
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.7;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="box">
+  <h1>Lavanya ❤️</h1>
+  <p>I’ve been wanting to ask you something…</p>
+  <h2>Will you be my Valentine? 🌹</h2>
+  <button class="yes" onclick="showDays()">YES 💖</button>
+  <button class="no" id="no">NO 😈</button>
+</div>
+
+<script>
+const no=document.getElementById("no");
+no.addEventListener("mouseover",()=>{
+  no.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`
+});
+
+function showDays(){
+  document.getElementById("box").innerHTML = `
+    <h2>Lavanya 💕</h2>
+    <p>Pick any day — you can explore all of them 😌</p>
+    <button class="day" onclick="finalPage('Monday')">Monday</button>
+    <button class="day" onclick="finalPage('Tuesday')">Tuesday</button>
+    <button class="day" onclick="finalPage('Wednesday')">Wednesday</button>
+    <button class="day" onclick="finalPage('Thursday')">Thursday</button>
+    <button class="day" onclick="finalPage('Friday')">Friday</button>
+    <button class="day" onclick="finalPage('Saturday')">Saturday</button>
+  `;
+}
+
+function finalPage(day){
+  let content="";
+
+  const backBtn = `<button class="back" onclick="showDays()">← Pick another day</button>`;
+
+  if(day==="Monday"){
+    content=`
+      <h1>Monday 🤍</h1>
+      <p>Soft beginnings. Calm love.</p>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1QNI17b6WjGs8WEfjYMwep" width="100%" height="352"></iframe>
+      <p><strong>I’m proud of you ❤️</strong></p>
+      ${backBtn}
+    `;
+  }
+
+  if(day==="Tuesday"){
+    content=`
+      <h1>Tuesday 💕</h1>
+      <p>Playful, warm, effortless.</p>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0oukMLKedsqQ3ltnI2daRO" width="100%" height="352"></iframe>
+      <p><strong>I’m proud of you ❤️</strong></p>
+      ${backBtn}
+    `;
+  }
+
+  if(day==="Wednesday"){
+    content=`
+      <h1>Wednesday 😌</h1>
+      <p>Balanced hearts.</p>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/7292h5pidNaLfrse63T3dQ" width="100%" height="352"></iframe>
+      <p><strong>I’m proud of you ❤️</strong></p>
+      ${backBtn}
+    `;
+  }
+
+  if(day==="Thursday"){
+    content=`
+      <h1>Thursday ❤️</h1>
+      <p>Anticipation & quiet smiles.</p>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4sgYmcu4FKb1ZC6qBlxMiw" width="100%" height="352"></iframe>
+      <p><strong>I’m proud of you ❤️</strong></p>
+      ${backBtn}
+    `;
+  }
+
+  if(day==="Friday"){
+    content=`
+      <h1>Friday 🥂</h1>
+      <p>Happy chaos.</p>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4Qm7r3ImER8S2Ori1gLMAf" width="100%" height="352"></iframe>
+      <p><strong>I’m proud of you ❤️</strong></p>
+      ${backBtn}
+    `;
+  }
+
+  if(day==="Saturday"){
+    content=`
+      <h1>Lavanya ❤️</h1>
+      <p>I know Saturdays mean CAT coaching & dreams 📚</p>
+      <p>I’ll wait, cheer, and believe — always 🫶</p>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/0q5e5KtUOhYQujmhLP0pKd" width="100%" height="352"></iframe>
+      <p><strong>I’m proud of you. Always. ❤️</strong></p>
+      ${backBtn}
+    `;
+  }
+
+  document.getElementById("box").innerHTML = content;
+  celebrate();
+}
+
+function celebrate(){
+  for(let i=0;i<15;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
